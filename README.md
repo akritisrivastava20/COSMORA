@@ -45,10 +45,11 @@ COSMORA follows a multi-stage computational workflow:
 
 The following diagram illustrates the end-to-end COSMORA analysis pipeline, from astronomical data acquisition to candidate assessment and visualization.
 
+```mermaid
 flowchart TD
     A["NASA TESS Observations"] --> B["Lightkurve Data Acquisition"]
     B --> C["Raw Light Curve"]
-    C --> D["Preprocessing"]
+    C --> D["Data Preprocessing"]
     D --> E["Cleaned & Normalized Flux"]
 
     E --> F["Box Least Squares (BLS)"]
@@ -72,7 +73,7 @@ flowchart TD
     P --> Q["Candidate Assessment"]
     Q --> R["Streamlit Dashboard"]
     Q --> S["Scientific Report"]
-
+```
 ## 🪐 Current Analysis
 
 **Target:** Pi Mensae  
