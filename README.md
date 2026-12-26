@@ -113,6 +113,25 @@ Launch the application locally:
 ```bash
 streamlit run app.py
 ```
+## 🖥️ Dashboard Preview
+
+COSMORA provides an interactive observatory-style interface for exploring exoplanet transit analysis.
+
+### Mission Overview
+
+![COSMORA Overview](assets/screenshots/overview.png)
+
+### Candidate Status & Key Parameters
+
+![Mission Status](assets/screenshots/mission_status.png)
+
+### TESS Observation & Physical Model
+
+![Observation and Model](assets/screenshots/observation_model.png)
+
+### Transit Analysis
+
+![Phase Folded Light Curve](assets/screenshots/transit_lightcurve.png)
 
 ## 🛠️ Technology Stack
 
