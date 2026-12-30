@@ -55,7 +55,27 @@ The earlier refined transit ephemeris was:
 | Earlier BLS duration | 2.52 hours |
 | Earlier BLS depth | 187.80 ppm |
 
-A subsequent weighted BLS comparison was performed using the photometric uncertainties (`flux_err`) of the observations.
+A subsequent weighted BLS analysis was performed using the photometric uncertainties (`flux_err`) associated with the observations. The analysis was conducted using a 401-point detrending window and the signal-to-noise ratio (SNR) objective.
+
+The weighted BLS analysis produced the following results:
+
+| Parameter | Result |
+|---|---:|
+| Detection period | 6.26842537 days |
+| Transit depth | 186.535 ppm |
+| Transit depth uncertainty | 4.600 ppm |
+| Detection SNR | 40.555 |
+| Transit duration | 2.60 hours |
+
+The weighted BLS analysis was also repeated using the processed light curve. It reproduced the same period, transit depth, SNR and duration, supporting the reproducibility of the result.
+
+The weighted BLS detection period differs from the earlier timing-refined linear ephemeris period of 6.27018701 days. The difference is approximately 0.001762 days (2.54 minutes per orbital cycle).
+
+These values represent results from two distinct procedures: the weighted BLS periodogram identifies the strongest periodic signal by maximizing SNR, whereas the timing-refined ephemeris is obtained by fitting a linear relation to five individually measured transit centres.
+
+The difference indicates sensitivity to the adopted detection and timing procedures. Further analysis is required to reconcile the two estimates and establish a final orbital ephemeris with a reliable uncertainty.
+
+Therefore, COSMORA retains both estimates as method-specific results rather than treating either value as a definitively established orbital period.
 
 ### Weighted BLS comparison
 
@@ -112,7 +132,7 @@ These experiments support the 401-point window as a practical compromise for the
 
 The injection experiments are synthetic tests, not independent confirmation of the astrophysical signal. Their conclusions are conditional on the adopted transit models, injection epochs and detrending procedure.
 
-**Provisional preprocessing choice: 401-point flattening window.**
+Based on the synthetic injection-recovery experiments, the 401-point flattening window was selected as the provisional preprocessing configuration for subsequent COSMORA analyses.
 
 ## 5. Physical Transit Modelling
 
@@ -126,37 +146,45 @@ A multi-transit BATMAN model was optimized using five selected transit events.
 | Model transit duration | 3.056 hours |
 | RMS residual | 119.06 ppm |
 | Mean residual | 0.25 ppm |
+The fitted planet-to-star radius ratio represents the relative size of the transiting object compared with its host star. The inferred parameters describe a transit-like geometry and should not be treated as independently confirmed planetary properties.
 
 The physical model depends on adopted limb-darkening coefficients, stellar parameters, noise assumptions and the transit model.
 
-The fitted geometry should be interpreted cautiously because the available observations provide limited constraints on some orbital parameters.
-
+The fitted geometry should be interpreted cautiously because the available observations provide limited constraints on some orbital parameters. Parameter uncertainties, stellar-property uncertainties and possible correlated photometric noise may affect the inferred physical values.
 ## 6. Bootstrap Parameter Uncertainty
 
-A total of 200 successful bootstrap fits were obtained.
+A total of 200 successful bootstrap fits were obtained to investigate the uncertainty and stability of the fitted transit parameters.
 
 | Parameter | Best fit | 68% interval | 95% interval |
 |---|---:|---:|---:|
-| Radius ratio | 0.01703 | 0.01602â€“0.01730 | 0.01502â€“0.01785 |
-| a/Rstar | 7.6689 | 7.1024â€“10.6843 | 6.0602â€“16.6203 |
-| Inclination | 83.308Â° | 82.652â€“85.846Â° | 81.144â€“89.434Â° |
-| Duration (hours) | 3.056 | 2.926â€“3.111 | 2.876â€“3.184 |
+| Radius ratio | 0.01703 | 0.01602–0.01730 | 0.01502–0.01785 |
+| a/Rstar | 7.6689 | 7.1024–10.6843 | 6.0602–16.6203 |
+| Inclination | 83.308° | 82.652–85.846° | 81.144–89.434° |
+| Duration (hours) | 3.056 | 2.926–3.111 | 2.876–3.184 |
 
-These intervals are conditional on the adopted bootstrap procedure and model assumptions.
+The bootstrap intervals represent the spread of fitted parameters across the successful resampled fits. These intervals are conditional on the adopted bootstrap procedure and transit model assumptions.
 
-The comparatively broad intervals for orbital geometry parameters indicate that these parameters are not tightly constrained by the available observations.
+The comparatively broad intervals for the scaled semi-major axis and orbital inclination indicate that these parameters are not tightly constrained by the available observations.
+
+The radius ratio and transit duration show comparatively narrower intervals, suggesting greater stability within the adopted fitting framework.
+
+However, the bootstrap intervals do not account for all possible systematic uncertainties, including uncertainties in stellar parameters, limb-darkening assumptions, detrending choices and correlated photometric noise.
+
+Therefore, the reported intervals should be interpreted as conditional parameter uncertainties rather than complete estimates of the physical uncertainty in the candidate system.
 
 ## 7. Transit Timing Analysis
 
-Five transit events were analysed using the refined ephemeris.
+Five transit events were analysed using the refined linear ephemeris.
 
 - Epoch: 1325.498960 BTJD
 - Period: 6.27018701 days
 - O-C residual standard deviation: approximately 7.83 minutes
 
-Only five events are available, and the timing analysis uses an approximate transit-centre method.
+The O-C residuals show the deviations of the measured transit centres from the predicted transit times based on the fitted linear ephemeris.
 
-Therefore, the present analysis does not establish transit timing variations.
+Only five transit events are available, and the timing analysis relies on an approximate transit-centre estimation method. These limitations restrict the precision and statistical strength of the timing assessment.
+
+Therefore, the present analysis does not establish the presence of transit timing variations (TTVs). Additional transit observations and more precise transit-centre measurements would be required for a stronger assessment.
 
 ## 8. Transit Depth Consistency
 
@@ -189,17 +217,17 @@ A bootstrap resampling analysis using 10,000 event-level resamples produced:
 
 The bootstrap interval describes the resampling distribution of the five measured event depths. It should not be interpreted as a complete uncertainty interval incorporating all instrumental and modelling systematics.
 
-The variation between events may arise from noise, local stellar variability, instrumental effects or modelling limitations. No event was discarded solely because of its measured depth.
+The observed variation between events may arise from photometric noise, local stellar variability, instrumental effects or limitations in the local baseline and transit modelling. No event was excluded solely on the basis of its measured depth. The available five-event sample is insufficient to determine whether the observed variation represents intrinsic transit-depth variability.
 
 ## 9. Correlated Noise Audit
 
-A dedicated noise audit was conducted on the 401-point detrended light curve.
+A dedicated noise audit was conducted on the 401-point detrended light curve to investigate the residual noise characteristics.
 
 The out-of-transit RMS was approximately:
 
 **122.88 ppm**
 
-The residual scatter was also investigated using time-binned measurements.
+The residual scatter was further investigated using time-binned measurements.
 
 | Bin size (points) | Measured RMS (ppm) | Expected white-noise RMS (ppm) |
 |---|---:|---:|
@@ -209,81 +237,90 @@ The residual scatter was also investigated using time-binned measurements.
 | 20 | 32.64 | 27.48 |
 | 50 | 22.65 | 17.38 |
 
-The measured RMS remains above the corresponding white-noise expectation across the tested bin sizes.
+The measured RMS remains above the corresponding white-noise expectation across all tested bin sizes.
 
 At 50-point binning, the measured RMS is approximately 30.3% higher than the white-noise expectation.
 
-This behaviour suggests the presence of correlated noise or residual systematics.
+This excess scatter suggests the possible presence of correlated noise or residual instrumental and detrending systematics. However, this comparison alone does not establish the amplitude or origin of correlated noise.
 
-Consequently, the formal BLS depth uncertainty of approximately 4.60 ppm should not be treated as the complete uncertainty of the detected transit signal.
-
+Consequently, the formal BLS depth uncertainty of approximately 4.60 ppm should not be interpreted as the complete uncertainty of the detected transit signal. Additional systematic and correlated-noise contributions may affect the actual uncertainty.
 ## 10. Candidate Validation Tests
 
 ### 10.1 Odd-even comparison
 
-The earlier odd-even event comparison produced:
+The odd-even event comparison produced the following mean transit depths:
 
 - Odd-event mean depth: 207.77 ppm
 - Even-event mean depth: 263.10 ppm
 - Difference: 55.33 ppm
 
-This comparison is based on only five events and is not sufficient to establish or exclude an eclipsing binary.
+The comparison is based on only five observed transit events. Therefore, the available sample is insufficient to establish or exclude an eclipsing binary scenario based on odd-even depth differences alone.
 
 ### 10.2 Out-of-transit diagnostics
 
-Earlier validation measurements:
+The earlier validation analysis produced the following measurements:
 
 - Out-of-transit RMS: 122.82 ppm
 - Robust scatter (MAD): 116.38 ppm
 
-The later correlated-noise audit independently obtained an out-of-transit RMS of approximately 122.88 ppm.
+A subsequent correlated-noise audit of the 401-point detrended light curve obtained an out-of-transit RMS of approximately 122.88 ppm.
+
+The close agreement between these RMS measurements provides consistency between the two analyses of the same underlying observations.
 
 ### 10.3 Secondary eclipse search
+
+An exploratory secondary eclipse search produced the following results:
 
 - Strongest trial phase: 0.2862
 - Estimated depth: 18.42 ppm
 - Approximate uncertainty: 6.23 ppm
-- Approximate depth/uncertainty: 2.96
+- Approximate depth-to-uncertainty ratio: 2.96
 
-The strongest trial phase is not near 0.5, as expected for a secondary eclipse in a circular orbit.
+The strongest trial phase is not near phase 0.5, where a secondary eclipse would generally be expected for a circular orbit.
 
-This exploratory scan is not a formal detection or false-alarm probability calculation.
+The observed signal therefore does not provide convincing evidence of a secondary eclipse. Furthermore, this exploratory scan does not constitute a formal detection or false-alarm probability calculation.
 
 No secondary eclipse detection is claimed.
 
 ## 11. Robustness Assessment
 
-Earlier leave-one-transit-out analyses showed substantial variation in fitted orbital geometry parameters.
+Earlier leave-one-transit-out analyses showed substantial variation in the fitted orbital geometry parameters, indicating that some physical parameters are sensitive to the selection of transit events.
 
-The individual transit-depth analysis also indicates noticeable event-to-event variation.
+The individual transit-depth analysis also revealed noticeable event-to-event variation, particularly in the measured depth of Event 1.
 
-Synthetic injection-recovery tests demonstrate that the choice of detrending window can influence recovered transit depth and profile shape.
+Synthetic injection-recovery experiments demonstrated that the choice of detrending window can influence the recovered transit depth and transit profile shape. Although the 401-point window provided a practical compromise across the tested recovery and residual metrics, some sensitivity to preprocessing choices remains.
 
-These findings indicate that the candidate's physical interpretation remains sensitive to analysis assumptions and the limited number of observed events.
+These findings indicate that the candidate's physical interpretation is still sensitive to analysis assumptions, detrending configuration and the limited number of observed transit events.
+
+Consequently, the fitted physical parameters should be treated as provisional rather than independently confirmed properties of a planetary system.
 
 ## 12. Scientific Limitations
 
-Several limitations remain:
+Several limitations remain in the present analysis:
 
-1. Only five transit events were analysed.
-2. Individual transit depths show noticeable variation.
-3. The orbital geometry estimates are sensitive to event selection.
-4. The recovered transit depth depends on the detrending window.
-5. Residual noise diagnostics suggest departures from ideal white-noise behaviour.
-6. The secondary eclipse search is exploratory.
-7. The period estimates from different analysis stages require final reconciliation.
-8. Photometric data alone cannot rule out false-positive scenarios such as eclipsing binaries, contamination or instrumental effects.
-9. Synthetic injection-recovery experiments validate aspects of the analysis pipeline but do not independently validate the astrophysical origin of the signal.
+1. Only five transit events were available for detailed analysis, limiting the statistical strength of the conclusions.
+2. Individual transit depths show noticeable event-to-event variation.
+3. The estimated orbital geometry parameters are sensitive to event selection.
+4. The recovered transit depth and transit profile depend on the adopted detrending window.
+5. Residual noise diagnostics suggest departures from ideal white-noise behaviour, potentially indicating correlated noise or systematic effects.
+6. The secondary eclipse search is exploratory and does not establish a statistically significant detection.
+7. Period estimates obtained from different analysis stages show a discrepancy that requires further investigation and reconciliation.
+8. Photometric data alone cannot rule out astrophysical and instrumental false-positive scenarios, including eclipsing binaries, source contamination and instrumental effects.
+9. Synthetic injection-recovery experiments assess the performance of the analysis pipeline under controlled conditions but do not independently establish the astrophysical origin of the observed signal.
+
+These limitations mean that the detected signal should remain classified as a transit-like exoplanet candidate requiring further validation.
 
 ## 13. Scientific Conclusion
 
-COSMORA identified a recurring transit-like photometric signal in TESS observations of Pi Mensae, with a period near 6.27 days.
+COSMORA identified a recurring transit-like photometric signal in TESS observations of Pi Mensae, with a detected period near 6.27 days.
 
 A multi-event physical transit model was successfully optimized, and additional investigations were performed involving bootstrap parameter uncertainty, individual transit depths, transit timing, secondary eclipse searches, correlated-noise diagnostics and synthetic injection-recovery experiments.
 
-The 401-point flattening window provided a favourable balance between transit-depth recovery and preservation of transit profile shape in the synthetic experiments.
+The 401-point flattening window provided a favourable balance between transit-depth recovery and preservation of transit profile shape in the synthetic injection-recovery experiments.
 
-However, the available observations show event-to-event depth variation and residual correlated-noise behaviour. The physical interpretation and final parameter estimates therefore remain subject to further validation.
+However, the available observations show noticeable event-to-event depth variation and residual noise behaviour consistent with possible correlated noise or systematic effects. Furthermore, period estimates from different analysis stages require further reconciliation.
+
+The fitted physical parameters and astrophysical interpretation therefore remain provisional and subject to additional validation.
 
 **Final classification: TRANSIT-LIKE EXOPLANET CANDIDATE REQUIRING FURTHER VALIDATION.**
 
